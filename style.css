@@ -1,0 +1,113 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #192039;
+  --muted: #58647b;
+  --line: #e0e4ef;
+  --accent: #5442ca;
+  --mono: "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+body {
+  margin: 0;
+  background: #f4f6fb;
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+.wrap { width: min(900px, 94%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line); margin-bottom: 28px }
+.bar, .brand, .privacy, .fileRow, .listHead, .controls, footer, label, .ruler {
+  display: flex; align-items: center; gap: 12px;
+}
+.bar { min-height: 72px; gap: 20px }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.6px; margin-right: auto }
+svg {
+  flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round;
+}
+.symbols { position: absolute; width: 0; height: 0 }
+.brand svg { background: var(--accent); color: white; width: 36px; height: 36px; border-radius: 11px; padding: 6px }
+.privacy { color: #176652; font-size: 14px; gap: 6px }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: white; border: 1px solid #cdd3e2; border-radius: 10px; color: var(--ink);
+  cursor: pointer; font: inherit; font-weight: 600; min-height: 42px; padding: 8px 16px;
+}
+button:enabled:hover { background: #f1f0ff; border-color: #aba2ff }
+button:disabled { cursor: not-allowed; color: #727a90; background: #f5f6fb; border-color: var(--line) }
+:focus-visible { outline: 3px solid #1869d7; outline-offset: 3px }
+#language { min-height: 34px; font-size: 14px; padding: 4px 12px }
+.panel {
+  background: white; border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 5px 16px #34468006; margin-bottom: 18px;
+}
+.player { padding: 24px 32px 18px }
+.note { color: var(--accent); background: #eeecff; border-radius: 13px; width: 50px; height: 50px; padding: 13px }
+h1, h2, p { margin: 0 }
+h1 { font-size: 20px }
+h2 { font-size: 18px }
+.fileInfo { min-width: 0; flex: 1 }
+#filename { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; text-align: left }
+#choose { color: var(--accent); background: #f6f5ff; border-color: #cec9ff }
+#choose:hover { background: #eae8ff }
+.clock { text-align: center; font: bold clamp(30px, 7vw, 64px)/1.2 var(--mono); letter-spacing: -.045em; margin: 24px 0 18px }
+#ms { color: var(--accent) }
+.timeline {
+  position: relative; border-radius: 10px; background: #f5f5fc;
+  background-image: linear-gradient(to right, #d9dded77 1px, transparent 1px);
+  background-size: 5% 100%;
+}
+canvas { display: block; width: 100%; height: 104px; border-radius: inherit }
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+#seek:disabled { cursor: default }
+.timeline:focus-within { outline: 3px solid #1869d7; outline-offset: 3px }
+.ruler { justify-content: space-between; margin-top: 7px; font: 13px var(--mono); color: var(--muted) }
+.controls { justify-content: center; margin: 18px 0 12px }
+.controls button { min-height: 52px; font-size: 16px; min-width: 156px; gap: 10px }
+.controls .primary { min-width: 210px; color: white; border-color: transparent; background: var(--accent) }
+.primary:disabled { background: #8881bd }
+.primary:enabled:hover { background: #4232ae }
+kbd { font: 13px var(--mono); border: 1px solid; padding: 2px 5px; border-radius: 5px; margin-left: 5px }
+#status, #error { text-align: center; font-size: 14px; color: var(--muted) }
+#error { color: #ad1a37 }
+#error:not(:empty) { margin-top: 6px }
+.listHead { padding: 18px 30px; border-bottom: 1px solid var(--line) }
+#count { color: var(--accent); background: #efedff; padding: 3px 10px; font: bold 14px var(--mono); border-radius: 18px }
+#export { margin-left: auto }
+#empty { padding: 32px 20px; color: var(--muted); text-align: center; font-size: 14px }
+#empty svg { color: #8279bf; width: 29px; height: 29px; margin-bottom: 6px }
+#scroll { max-height: 320px; overflow: auto; border-radius: 0 0 20px 20px; scroll-padding-top: 42px }
+table { width: 100%; border-spacing: 0; text-align: left; font-size: 14px }
+th { position: sticky; top: 0; background: #f8f9fd; padding: 10px 8px; font-weight: 500; color: var(--muted) }
+td { border-top: 1px solid var(--line); padding: 5px 8px; font: 15px var(--mono) }
+:is(td, th):first-child { padding-left: 32px; width: 15%; color: var(--muted) }
+:is(td, th):last-child { text-align: center; width: 14% }
+td button { font: inherit; min-height: 36px; min-width: 36px; padding: 4px; border: none; color: var(--accent) }
+td button.jump { text-decoration: underline; text-underline-offset: 3px }
+td button.delete { color: #993446 }
+footer { justify-content: space-between; color: var(--muted); font-size: 14px; margin: 0 4px 24px; flex-wrap: wrap }
+label { gap: 7px; cursor: pointer }
+#keys { width: 17px; height: 17px; margin: 0; accent-color: var(--accent) }
+@media (max-width: 580px) {
+  header { margin-bottom: 14px }
+  .bar { min-height: 60px; gap: 10px }
+  .brand { font-size: 18px; gap: 8px }
+  .privacy span, .note { display: none }
+  .player { padding: 18px 14px }
+  .controls { gap: 8px }
+  .controls button, .controls .primary { min-width: 0; padding: 8px; flex: 1; gap: 5px; font-size: 14px }
+  .controls .primary { flex: 1.25 }
+  kbd { margin: 0 }
+  .listHead { padding: 14px; gap: 7px }
+  .listHead button, #choose { padding: 6px 10px; font-size: 14px }
+  td, th { font-size: 13px; padding: 5px 3px }
+  :is(td, th):first-child { padding-left: 9px; width: auto }
+  #scroll { scroll-padding-top: 54px }
+  footer { gap: 8px }
+}
+@media (max-width: 380px) {
+  .controls svg, #export svg, .privacy { display: none }
+  h1, h2 { font-size: 16px }
+}
+@media (forced-colors: active) {
+  #seek { opacity: 1 }
+  .timeline:focus-within { outline-color: Highlight }
+}

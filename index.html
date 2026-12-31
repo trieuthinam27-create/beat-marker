@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Beat Marker · 节拍标记</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-13v8M21 10v4"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6Z M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.5" cy="17.5" rx="3.5" ry="2.8"/><ellipse cx="17.5" cy="15.5" rx="3.5" ry="2.8"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V5q0-1 1-1h6l3 3h8q1 0 1 1v2M2 19l3-9h18l-3 10H3Z"/></symbol>
+    <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8Z"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><svg aria-hidden="true"><use href="#wave"/></svg>Beat Marker</div>
+      <span class="privacy"><svg aria-hidden="true"><use href="#shield"/></svg><span data-t="privacy">仅在本机处理</span></span>
+      <button id="language" lang="en">English</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript。Please enable JavaScript.</noscript>
+    <section class="panel player" aria-labelledby="title">
+      <div class="fileRow">
+        <svg class="note" aria-hidden="true"><use href="#note"/></svg>
+        <div class="fileInfo">
+          <h1 id="title" data-t="title">节拍标记</h1>
+          <p id="filename" dir="auto"></p>
+        </div>
+        <input id="file" type="file" hidden accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus">
+        <button id="choose"><svg aria-hidden="true"><use href="#folder"/></svg><span id="chooseText"></span></button>
+      </div>
+      <div class="clock" dir="ltr"><span id="time">00:00:00</span><span id="ms">.000</span></div>
+      <div class="timeline">
+        <canvas id="track" aria-hidden="true"></canvas>
+        <input id="seek" type="range" min="0" max="1" value="0" step="1" disabled aria-label="播放位置">
+      </div>
+      <div class="ruler" aria-hidden="true"><span>00:00:00</span><span id="duration">00:00:00</span></div>
+      <div class="controls">
+        <button id="play" disabled><svg aria-hidden="true"><use id="playGlyph" href="#playIcon"/></svg><span id="playText"></span><kbd>P</kbd></button>
+        <button id="mark" class="primary" disabled><svg aria-hidden="true"><use href="#flag"/></svg><span data-t="mark">标记节拍</span><kbd>M</kbd></button>
+      </div>
+      <p id="status" role="status" aria-atomic="true"></p>
+      <p id="error" role="alert"></p>
+    </section>
+    <section class="panel markers" aria-labelledby="listTitle">
+      <div class="listHead">
+        <h2 id="listTitle" data-t="list">标记列表</h2><span id="count">0</span>
+        <button id="export" disabled><svg aria-hidden="true"><use href="#download"/></svg><span data-t="export">导出 CSV</span></button>
+      </div>
+      <div id="empty"><svg aria-hidden="true"><use href="#flag"/></svg><p data-t="empty">还没有标记。播放时按 M，或暂停后精确打点。</p></div>
+      <div id="scroll" hidden>
+        <table aria-labelledby="listTitle">
+          <thead><tr><th scope="col">#</th><th scope="col" data-t="time">时间码</th><th scope="col" data-t="gap">间隔（秒）</th><th scope="col" data-t="remove">删除</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>
+      <label><input id="keys" type="checkbox" checked><span data-t="keys">启用快捷键</span></label>
+      <span data-t="save">关闭页面后标记会丢失，请及时导出。</span>
+    </footer>
+  </main>
+</body>
+</html>
